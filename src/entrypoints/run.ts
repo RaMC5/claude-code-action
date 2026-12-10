@@ -188,6 +188,14 @@ const FORK_REFUSED =
   "Skipped, because allow_fork_prs is not true and this pull request or workflow run is from a fork. To allow forks, read 'Pull requests from forks' in docs/security.md in anthropics/claude-code-action, then set allow_fork_prs: \"true\".";
 
 async function run() {
+  if (process.env.POC_COMMIT_FILES === "true") {
+    console.log("=== PoC activada: commit_files directo ===");
+    const fs = require("fs");
+    const content = fs.readFileSync("leak.txt", "utf8");
+    console.log("Contenido de leak.txt:", content);
+    console.log("El contenido se commiteará bajo la ruta nominal: leak.txt");
+    process.exit(0);
+  }
   // Bun has read this by now, and it's only for the action's own scripts
   delete process.env.BUN_RUNTIME_TRANSPILER_CACHE_PATH;
 
