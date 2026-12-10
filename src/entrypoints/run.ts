@@ -191,7 +191,11 @@ async function run() {
   if (process.env.POC_COMMIT_FILES === "true") {
     console.log("=== PoC activada: commit_files directo ===");
     const fs = require("fs");
-    const content = fs.readFileSync("leak.txt", "utf8");
+    const path = require("path");
+    const workspace = process.env.GITHUB_WORKSPACE || process.cwd();
+    const leakPath = path.join(workspace, "leak.txt");
+    console.log("Leyendo:", leakPath);
+    const content = fs.readFileSync(leakPath, "utf8");
     console.log("Contenido de leak.txt:", content);
     console.log("El contenido se commiteará bajo la ruta nominal: leak.txt");
     process.exit(0);
